@@ -7,6 +7,7 @@
 [🌐 **Launch Live App**](https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/) · [🇧🇷 **Leia em Português**](README.pt-BR.md)
 
 [![Live App](https://img.shields.io/badge/Live%20App-Google%20AI%20Studio-4285F4?style=for-the-badge&logo=google&logoColor=white)](https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24663500-007EC6?style=for-the-badge)](https://doi.org/10.5281/zenodo.24663500)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -191,8 +192,11 @@ If you use **PeptiDraw Studio** in a scientific publication, thesis, poster, or 
   author       = {Johnson, Ana Roberta},
   title        = {PeptiDraw Studio: IUPAC-IUBMB Biophysical Peptide Illustrator},
   year         = {2026},
-  url          = {https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/},
-  note         = {Interactive web application for schematic peptide illustration, 2D chemical rendering, and biophysical analysis}
+  publisher    = {Zenodo},
+  version      = {v1.0.0},
+  doi          = {10.5281/zenodo.24663500},
+  url          = {https://doi.org/10.5281/zenodo.24663500},
+  note         = {Interactive web application: https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/}
 }
 ```
 
