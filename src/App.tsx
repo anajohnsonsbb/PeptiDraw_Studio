@@ -1063,7 +1063,7 @@ export default function App() {
               className="font-semibold text-[#0F2942] hover:underline"
               title={`ORCID: ${APP_CREATOR_INFO.orcid}`}
             >
-              {APP_CREATOR_INFO.creatorName}
+              Ana R. Johnson
             </a>
           </span>
           <span>·</span>
