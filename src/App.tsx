@@ -1,6 +1,7 @@
 import React, { useState, useRef, useMemo } from 'react';
 import {
   Language,
+  APP_CREATOR_INFO,
   BIOLOGICAL_PEPTIDE_PRESETS,
   BiologicalPeptidePreset,
   parsePeptideSequence,
@@ -1052,11 +1053,25 @@ export default function App() {
             ? 'PeptiDraw Studio · IUPAC-IUBMB Biophysical Illustrator'
             : 'PeptiDraw Studio · Biofísico IUPAC-IUBMB'}
         </div>
-        <div>
-          {isEn ? 'Created by ' : 'Criado por '}
-          <span className="font-semibold text-[#0F2942]">Ana Roberta Johnson</span> ·{' '}
-          {isEn ? 'Platform: ' : 'Plataforma: '}
-          <span className="font-semibold text-[#2563EB]">Google AI Studio</span>
+        <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
+          <span>
+            {isEn ? 'Created by ' : 'Criado por '}
+            <span className="font-semibold text-[#0F2942]">{APP_CREATOR_INFO.creatorName}</span>
+          </span>
+          <span>·</span>
+          <span>
+            {isEn ? 'Platform: ' : 'Plataforma: '}
+            <span className="font-semibold text-[#2563EB]">{APP_CREATOR_INFO.platform}</span>
+          </span>
+          <span>·</span>
+          <a
+            href={APP_CREATOR_INFO.doiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[#1D4ED8] hover:underline"
+          >
+            DOI: {APP_CREATOR_INFO.doi}
+          </a>
         </div>
       </footer>
 

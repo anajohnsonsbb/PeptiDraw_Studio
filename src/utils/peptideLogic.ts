@@ -2557,6 +2557,10 @@ export const APP_CREATOR_INFO = {
   appName: 'PeptiDraw Studio — Peptide Illustrator',
   creatorName: 'Ana Roberta Johnson',
   platform: 'Google AI Studio',
+  version: 'v1.0.0',
+  doi: '10.5281/zenodo.24663500',
+  doiUrl: 'https://doi.org/10.5281/zenodo.24663500',
+  appUrl: 'https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/',
 } as const;
 
 export const SCIENTIFIC_REFERENCES: ScientificReferenceItem[] = [

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   Language,
   AMINO_ACIDS,
+  APP_CREATOR_INFO,
   ParsedResidue,
   PeptideBiophysicalProperties,
   ColorSchemeId,
@@ -10,7 +11,7 @@ import {
   calculateResidueSideChainCharge,
   buildChromaticMapSvg,
 } from '../utils/peptideLogic';
-import { PlusCircle, ImageDown, FileCode, Printer, Check } from 'lucide-react';
+import { PlusCircle, ImageDown, FileCode, Printer, Check, Copy } from 'lucide-react';
 
 interface BiophysicalInspectorProps {
   language: Language;
@@ -46,6 +47,30 @@ export const BiophysicalInspector: React.FC<BiophysicalInspectorProps> = ({
 }) => {
   const isEn = language === 'en';
   const [scaleExportStatus, setScaleExportStatus] = useState<string | null>(null);
+  const [copiedCitation, setCopiedCitation] = useState<'text' | 'bibtex' | null>(null);
+
+  const citationText = `Johnson, A. R. (2026). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}). Zenodo. ${APP_CREATOR_INFO.doiUrl}`;
+  const citationBibtex = `@software{johnson2026peptidraw,\n  author       = {Johnson, Ana Roberta},\n  title        = {${APP_CREATOR_INFO.appName}},\n  year         = {2026},\n  publisher    = {Zenodo},\n  version      = {${APP_CREATOR_INFO.version}},\n  doi          = {${APP_CREATOR_INFO.doi}},\n  url          = {${APP_CREATOR_INFO.doiUrl}}\n}`;
+
+  const handleCopyCitation = async (mode: 'text' | 'bibtex') => {
+    const content = mode === 'bibtex' ? citationBibtex : citationText;
+    try {
+      await navigator.clipboard.writeText(content);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = content;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setCopiedCitation(mode);
+    window.setTimeout(() => {
+      setCopiedCitation((prev) => (prev === mode ? null : prev));
+    }, 2500);
+  };
 
   const triggerScaleFeedback = (msg: string) => {
     setScaleExportStatus(msg);
@@ -1106,6 +1131,72 @@ export const BiophysicalInspector: React.FC<BiophysicalInspectorProps> = ({
             </div>
           </article>
         </div>
+
+        {/* How to Cite PeptiDraw Studio (Zenodo DOI) */}
+        <article className="mt-4 bg-[#EFF6FF] border border-[#2563EB]/40 rounded-md p-4 flex flex-col gap-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2 py-0.5 text-[9.5px] font-mono font-bold uppercase tracking-wider bg-[#0F2942] text-white rounded whitespace-nowrap">
+                {isEn ? 'How to Cite' : 'Como Citar'}
+              </span>
+              <h3 className="text-xs font-bold text-[#0F2942]">
+                {isEn
+                  ? 'Cite PeptiDraw Studio in your publication or presentation'
+                  : 'Cite o PeptiDraw Studio em seu artigo, tese ou apresentação'}
+              </h3>
+            </div>
+            <a
+              href={APP_CREATOR_INFO.doiUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1 text-[10.5px] font-mono font-semibold text-[#1D4ED8] bg-white border border-[#93C5FD] hover:border-[#2563EB] hover:bg-[#DBEAFE]/40 rounded transition-colors whitespace-nowrap"
+            >
+              DOI: {APP_CREATOR_INFO.doi}
+            </a>
+          </div>
+
+          <p className="text-[11.5px] font-mono text-[#1E3A5F] bg-white/90 border border-[#CBD5E1] rounded px-3 py-2 leading-relaxed select-all">
+            {citationText}
+          </p>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <span className="text-[10.5px] text-[#475569]">
+              {isEn
+                ? `Archived on Zenodo (${APP_CREATOR_INFO.version}) · MIT License`
+                : `Arquivado no Zenodo (${APP_CREATOR_INFO.version}) · Licença MIT`}
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('text')}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold bg-[#0F2942] hover:bg-[#1E3A5F] text-white rounded transition-colors cursor-pointer"
+              >
+                {copiedCitation === 'text' ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                {copiedCitation === 'text'
+                  ? isEn
+                    ? 'Citation Copied!'
+                    : 'Citação Copiada!'
+                  : isEn
+                    ? 'Copy Citation'
+                    : 'Copiar Citação'}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleCopyCitation('bibtex')}
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-mono font-semibold bg-white hover:bg-[#DBEAFE]/50 text-[#0F2942] border border-[#93C5FD] rounded transition-colors cursor-pointer"
+              >
+                {copiedCitation === 'bibtex' ? <Check className="w-3.5 h-3.5 text-[#15803D]" /> : <Copy className="w-3.5 h-3.5 text-[#2563EB]" />}
+                {copiedCitation === 'bibtex'
+                  ? isEn
+                    ? 'BibTeX Copied!'
+                    : 'BibTeX Copiado!'
+                  : isEn
+                    ? 'Copy BibTeX'
+                    : 'Copiar BibTeX'}
+              </button>
+            </div>
+          </div>
+        </article>
       </section>
     </div>
   );

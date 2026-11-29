@@ -1204,15 +1204,15 @@ export async function generateAndDownloadPdfReport(
     ctx.font = '700 15px "Inter", system-ui, sans-serif';
     ctx.fillText(
       isEn
-        ? `Application Creator & Author: ${APP_CREATOR_INFO.creatorName}  ·  Software: ${APP_CREATOR_INFO.appName}  ·  Platform: ${APP_CREATOR_INFO.platform}`
-        : `Criadora e Autora do Aplicativo: ${APP_CREATOR_INFO.creatorName}  ·  Software: ${APP_CREATOR_INFO.appName}  ·  Plataforma: ${APP_CREATOR_INFO.platform}`,
+        ? `Application Creator & Author: ${APP_CREATOR_INFO.creatorName}  ·  Software: ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version})  ·  DOI: ${APP_CREATOR_INFO.doi}`
+        : `Criadora e Autora do Aplicativo: ${APP_CREATOR_INFO.creatorName}  ·  Software: ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version})  ·  DOI: ${APP_CREATOR_INFO.doi}`,
       MARGIN_X + 22,
       authY + 62
     );
 
     const citeText = isEn
-      ? `Recommended Technical Citation: Johnson, A. R. (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName}: High-Resolution Schematic, Linear 2D Chemical Structure, and Thermodynamic Analysis Report for "${customizations.titleText}". Platform: ${APP_CREATOR_INFO.platform}.`
-      : `Citação Técnica Recomendada: Johnson, A. R. (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName}: Relatório Técnico-Científico de Ilustração Esquemática, Estrutura Química Linear 2D e Análise Termodinâmica para "${customizations.titleText}". Plataforma: ${APP_CREATOR_INFO.platform}.`;
+      ? `Recommended Technical Citation: Johnson, A. R. (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}): High-Resolution Schematic, Linear 2D Chemical Structure, and Thermodynamic Analysis Report for "${customizations.titleText}". Zenodo. ${APP_CREATOR_INFO.doiUrl}`
+      : `Citação Técnica Recomendada: Johnson, A. R. (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}): Relatório Técnico-Científico de Ilustração Esquemática, Estrutura Química Linear 2D e Análise Termodinâmica para "${customizations.titleText}". Zenodo. ${APP_CREATOR_INFO.doiUrl}`;
 
     ctx.fillStyle = '#334155';
     ctx.font = '500 12.5px "Inter", system-ui, sans-serif';
