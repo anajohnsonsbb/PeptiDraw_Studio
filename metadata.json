@@ -1,0 +1,8 @@
+{
+  "name": "Remix PeptiDraw Studio — Ilustrador Biofísico de Peptídeos",
+  "description": "Estúdio científico para ilustração esquemática de peptídeos em alta resolução com mapeamento cromático ácido-base, integração UniProt/AlphaFold e exportação vetorial.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
