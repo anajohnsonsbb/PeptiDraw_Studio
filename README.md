@@ -188,9 +188,9 @@ npm run preview
 If you use **PeptiDraw Studio** in a scientific publication, thesis, poster, or presentation, please cite it as:
 
 ```bibtex
-@software{johnson2026peptidraw,
-  author       = {Johnson, Ana Roberta},
-  title        = {PeptiDraw Studio: IUPAC-IUBMB Biophysical Peptide Illustrator},
+@software{johnsondosanjos2026peptidraw,
+  author       = {{Johnson dos Anjos}, Ana Roberta Pereira},
+  title        = {PeptiDraw Studio — Peptide Illustrator},
   year         = {2026},
   publisher    = {Zenodo},
   version      = {v1.0.0},
@@ -206,4 +206,4 @@ If you use **PeptiDraw Studio** in a scientific publication, thesis, poster, or 
 
 Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for more information.
 
-Created by **Ana Roberta Johnson** · Platform: **Google AI Studio**.
+Created by **Ana Roberta Pereira Johnson dos Anjos** ([ORCID: `0009-0001-2080-9259`](https://orcid.org/0009-0001-2080-9259)) · Platform: **Google AI Studio**.

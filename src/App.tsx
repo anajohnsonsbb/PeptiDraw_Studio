@@ -1056,7 +1056,15 @@ export default function App() {
         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
           <span>
             {isEn ? 'Created by ' : 'Criado por '}
-            <span className="font-semibold text-[#0F2942]">{APP_CREATOR_INFO.creatorName}</span>
+            <a
+              href={APP_CREATOR_INFO.orcidUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[#0F2942] hover:underline"
+              title={`ORCID: ${APP_CREATOR_INFO.orcid}`}
+            >
+              {APP_CREATOR_INFO.creatorName}
+            </a>
           </span>
           <span>·</span>
           <span>

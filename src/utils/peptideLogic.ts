@@ -2555,7 +2555,11 @@ export interface ScientificReferenceItem {
 
 export const APP_CREATOR_INFO = {
   appName: 'PeptiDraw Studio — Peptide Illustrator',
-  creatorName: 'Ana Roberta Johnson',
+  creatorName: 'Ana Roberta Pereira Johnson dos Anjos',
+  citationAuthor: 'Johnson dos Anjos, A. R. P.',
+  bibtexAuthor: '{Johnson dos Anjos}, Ana Roberta Pereira',
+  orcid: '0009-0001-2080-9259',
+  orcidUrl: 'https://orcid.org/0009-0001-2080-9259',
   platform: 'Google AI Studio',
   version: 'v1.0.0',
   doi: '10.5281/zenodo.24663500',

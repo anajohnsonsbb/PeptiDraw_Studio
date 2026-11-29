@@ -1201,18 +1201,18 @@ export async function generateAndDownloadPdfReport(
     );
 
     ctx.fillStyle = '#1E3A5F';
-    ctx.font = '700 15px "Inter", system-ui, sans-serif';
+    ctx.font = '700 14px "Inter", system-ui, sans-serif';
     ctx.fillText(
       isEn
-        ? `Application Creator & Author: ${APP_CREATOR_INFO.creatorName}  ·  Software: ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version})  ·  DOI: ${APP_CREATOR_INFO.doi}`
-        : `Criadora e Autora do Aplicativo: ${APP_CREATOR_INFO.creatorName}  ·  Software: ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version})  ·  DOI: ${APP_CREATOR_INFO.doi}`,
+        ? `Author: ${APP_CREATOR_INFO.creatorName} (ORCID: ${APP_CREATOR_INFO.orcid})  ·  DOI: ${APP_CREATOR_INFO.doi}`
+        : `Autora: ${APP_CREATOR_INFO.creatorName} (ORCID: ${APP_CREATOR_INFO.orcid})  ·  DOI: ${APP_CREATOR_INFO.doi}`,
       MARGIN_X + 22,
       authY + 62
     );
 
     const citeText = isEn
-      ? `Recommended Technical Citation: Johnson, A. R. (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}): High-Resolution Schematic, Linear 2D Chemical Structure, and Thermodynamic Analysis Report for "${customizations.titleText}". Zenodo. ${APP_CREATOR_INFO.doiUrl}`
-      : `Citação Técnica Recomendada: Johnson, A. R. (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}): Relatório Técnico-Científico de Ilustração Esquemática, Estrutura Química Linear 2D e Análise Termodinâmica para "${customizations.titleText}". Zenodo. ${APP_CREATOR_INFO.doiUrl}`;
+      ? `Recommended Technical Citation: ${APP_CREATOR_INFO.citationAuthor} (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}): High-Resolution Schematic, Linear 2D Chemical Structure, and Thermodynamic Analysis Report for "${customizations.titleText}". Zenodo. ${APP_CREATOR_INFO.doiUrl}`
+      : `Citação Técnica Recomendada: ${APP_CREATOR_INFO.citationAuthor} (${new Date().getFullYear()}). ${APP_CREATOR_INFO.appName} (${APP_CREATOR_INFO.version}): Relatório Técnico-Científico de Ilustração Esquemática, Estrutura Química Linear 2D e Análise Termodinâmica para "${customizations.titleText}". Zenodo. ${APP_CREATOR_INFO.doiUrl}`;
 
     ctx.fillStyle = '#334155';
     ctx.font = '500 12.5px "Inter", system-ui, sans-serif';
