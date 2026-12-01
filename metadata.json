@@ -1,8 +1,5 @@
 {
-  "name": "Remix PeptiDraw Studio — Ilustrador Biofísico de Peptídeos",
-  "description": "Estúdio científico para ilustração esquemática de peptídeos em alta resolução com mapeamento cromático ácido-base, integração UniProt/AlphaFold e exportação vetorial.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "name": "PeptiDraw Studio — Peptide Illustrator",
+  "description": "IUPAC-IUBMB biophysical peptide illustrator, 2D Kekulé/ACS linear chemical structure renderer, real-time physicochemical analyzer, and publication-grade exporter (up to 600 DPI).",
+  "requestFramePermissions": []
 }

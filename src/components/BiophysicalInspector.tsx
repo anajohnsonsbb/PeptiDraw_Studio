@@ -317,7 +317,11 @@ export const BiophysicalInspector: React.FC<BiophysicalInspectorProps> = ({
           <span className="font-mono text-[11px] text-[#475569]">
             {isEn ? 'Selected:' : 'Selecionado:'}{' '}
             <strong className="text-[#0F2942]">
-              #{selectedResidue?.index || 1} ({selectedResidue?.code3} / {selectedResidue?.code1})
+              {selectedResidue
+                ? `#${selectedResidue.index} (${selectedResidue.code3} / ${selectedResidue.code1})`
+                : isEn
+                  ? 'None'
+                  : 'Nenhum'}
             </strong>{' '}
             ·{' '}
             <strong className="text-red-600">

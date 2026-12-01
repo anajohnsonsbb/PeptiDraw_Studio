@@ -1446,8 +1446,8 @@ export function buildChromaticMapSvg(options: {
     ? 'PeptiDraw Studio · IUPAC-IUBMB (1984) · Bjellqvist pKa (1993) · Kyte-Doolittle (1982)'
     : 'PeptiDraw Studio · IUPAC-IUBMB (1984) · Escala pKa Bjellqvist (1993) · Kyte-Doolittle (1982)';
   const footerRight = isEn
-    ? 'Created by Ana Roberta Johnson · Platform: Google AI Studio'
-    : 'Criado por Ana Roberta Johnson · Plataforma: Google AI Studio';
+    ? `Created by ${APP_CREATOR_INFO.creatorName} · DOI: ${APP_CREATOR_INFO.doi}`
+    : `Criado por ${APP_CREATOR_INFO.creatorName} · DOI: ${APP_CREATOR_INFO.doi}`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">
   <defs>

@@ -215,8 +215,10 @@ test('PDF report helpers filter chromatic map to present amino acids only and en
   assert.ok(!filteredSvg.includes('Ácido Aspártico'));
   assert.ok(!filteredSvg.includes('Arginina'));
 
-  // Verify creator info and bibliography list
-  assert.equal(APP_CREATOR_INFO.creatorName, 'Ana Roberta Johnson');
+  // Verify creator info, Zenodo DOI, ORCID, and bibliography list
+  assert.equal(APP_CREATOR_INFO.creatorName, 'Ana Roberta Pereira Johnson dos Anjos');
+  assert.equal(APP_CREATOR_INFO.doi, '10.5281/zenodo.24663500');
+  assert.equal(APP_CREATOR_INFO.orcid, '0009-0001-2080-9259');
   assert.equal(SCIENTIFIC_REFERENCES.length, 6);
 
   // Verify multi-page PDF 1.4 encoder

@@ -319,7 +319,7 @@ function canvasToJpegBytes(canvas: HTMLCanvasElement, quality = 0.94): Uint8Arra
  * - Page 1: Peptide sequence overview, Figure 1 (Schematic Illustration + Caption), Figure 2 (Linear 2D Chemical Structure + Caption)
  * - Page 2: Calculated Biophysical Properties, Figure 3 (Titration Curve + 0-100% Proportional Charge Histogram + Caption),
  *           and Chromatic Map showing ONLY the amino acids present in the current peptide
- * - Page 3+: Residue-by-residue thermodynamic table, complete Scientific Bibliography (6 references), and Creator Attribution (Ana Roberta Johnson)
+ * - Page 3+: Residue-by-residue thermodynamic table, complete Scientific Bibliography (6 references), and Creator Attribution (Ana Roberta Pereira Johnson dos Anjos)
  */
 export async function generateAndDownloadPdfReport(
   options: GeneratePdfReportOptions
