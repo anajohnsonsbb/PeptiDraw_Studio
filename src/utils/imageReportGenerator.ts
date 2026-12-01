@@ -673,7 +673,7 @@ export async function renderCompositeImageReportToCanvas(
   ctx.font = '500 10px "JetBrains Mono", monospace';
   ctx.textAlign = 'right';
   ctx.fillText(
-    `${APP_CREATOR_INFO.appName} · ${isEn ? 'Created by' : 'Criado por'} ${APP_CREATOR_INFO.creatorName}`,
+    `${APP_CREATOR_INFO.appName} · ${isEn ? 'Created by' : 'Criado por'} ${APP_CREATOR_INFO.creatorName} · DOI: ${APP_CREATOR_INFO.doi}`,
     chemPanelX + chemPanelW - 4,
     chemPanelY + 14
   );
