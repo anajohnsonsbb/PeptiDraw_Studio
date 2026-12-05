@@ -1,3 +1,4 @@
+// PeptideCanvas
 import React, { useState } from 'react';
 import {
   Language,
@@ -480,8 +481,7 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                     )}`}
               </text>
             </g>
-
-            {/* Main Diagram Offset Group */}
+{/* Main Diagram Offset Group */}
             <g transform={`translate(${extraPadX}, ${headerHeight})`}>
               {/* Helical Wheel Guide Rings & Moment Vector */}
               {layoutMode === 'helical_wheel' && residues.length > 0 && (
@@ -733,8 +733,7 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                     })()}
                   </g>
                 )}
-
-              {/* Amino Acid Residue Nodes */}
+{/* Amino Acid Residue Nodes */}
               {geometry.nodes.map(({ residue, x, y }) => {
                 const style = getResidueColorStyle(residue, colorScheme, pH);
                 const labelText = formatResidueLabel(residue, labelFormat);
@@ -945,7 +944,7 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                           )}
                         </>
                       )}
-                      {nodeShape === 'capsule' && (
+{nodeShape === 'capsule' && (
                         <>
                           <rect
                             x={-r * 1.15}

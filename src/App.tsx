@@ -1,3 +1,4 @@
+// App
 import React, { useState, useRef, useMemo } from 'react';
 import {
   Language,
@@ -148,7 +149,7 @@ export default function App() {
       | 'escala-cromatica'
       | 'propriedades-biofisicas'
       | 'referencias-cientificas',
-    navKey: 'ilustrador' | 'quimica' | 'escala' | 'biofisica' | 'referencias'
+navKey: 'ilustrador' | 'quimica' | 'escala' | 'biofisica' | 'referencias'
   ) => {
     e.preventDefault();
     setActiveNav(navKey);
@@ -298,7 +299,7 @@ export default function App() {
             aria-label={isEn ? 'Interface language' : 'Idioma da interface'}
             className="inline-flex items-center bg-[#F8FAFC] border border-[#CBD5E1] rounded-md p-0.5 font-mono text-[10px] font-bold"
           >
-            <Globe className="w-3 h-3 text-[#2563EB] ml-1 mr-0.5 shrink-0" aria-hidden="true" />
+  <Globe className="w-3 h-3 text-[#2563EB] ml-1 mr-0.5 shrink-0" aria-hidden="true" />
             <button
               type="button"
               onClick={() => handleLanguageChange('pt')}
@@ -451,8 +452,7 @@ export default function App() {
                 })}
               </div>
             </div>
-
-            {/* Sequence Textarea */}
+{/* Sequence Textarea */}
             <div className="mb-4">
               <div className="flex items-center justify-between text-xs font-semibold text-[#0F2942] mb-1.5">
                 <label htmlFor="peptide-sequence-input">
@@ -595,8 +595,7 @@ export default function App() {
                 className="v5-range"
               />
             </div>
-
-            {/* Terminal Groups Font Size Control */}
+{/* Terminal Groups Font Size Control */}
             <div>
               <div className="flex items-center justify-between text-xs font-semibold text-[#0F2942] mb-1.5">
                 <label htmlFor="terminal-font-size-slider">

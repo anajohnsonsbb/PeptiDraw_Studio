@@ -1,5 +1,8 @@
 {
   "name": "PeptiDraw Studio — Peptide Illustrator",
   "description": "IUPAC-IUBMB biophysical peptide illustrator, 2D Kekulé/ACS linear chemical structure renderer, real-time physicochemical analyzer, and publication-grade exporter (up to 600 DPI).",
-  "requestFramePermissions": []
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }
