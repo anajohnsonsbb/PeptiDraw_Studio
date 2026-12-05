@@ -45,7 +45,7 @@ Desenvolvido para bioquímicos, químicos medicinais, biólogos estruturais e do
 - **Pontes Dissulfeto (`S–S`):** Detecção e renderização automática de ligações dissulfeto intramoleculares entre Cisteínas (`—S–S—`), com controle de exibição e correção de massa.
 
 ### 2. Dois Canvases Científicos Sincronizados
-- **Ilustrador 01 — Canvas Esquemático:** Controle fino de tamanho dos resíduos (`18–34 px`), espaçamento (`54–96 px`), tamanho das fontes (`10–26 px` para aminoácidos e `9–22 px` para grupos terminais), notação visual (`1-Letra`, `3-Letras` ou `Ambos`), anotações (numeração, cargas `+/-`, pontes `S–S`, legenda embutida) e zoom/centralização.
+- **Ilustrador 01 — Canvas Esquemático:** Inicia em **Serpentina Compacta** por padrão, com controle fino de tamanho dos resíduos (`18–34 px`), espaçamento (`54–96 px`), família tipográfica (`Inter`, `Arial / Helvetica`, `Georgia / Times`, `JetBrains Mono`), tamanhos independentes (`10–26 px` aminoácidos, `9–22 px` grupos terminais, `16–40 px` título da figura, `10–22 px` legendas/subtítulo), notação visual (`1-Letra`, `3-Letras` ou `Ambos`), anotações (numeração, cargas `+/-`, pontes `S–S`, legenda embutida) e zoom/centralização.
 - **Ilustrador 02 — Estrutura Química Linear 2D:** Renderizador químico linear Kekulé/ACS com modos `Quebra em Linhas` (`6`, `8`, `10` ou `12 aa/linha`) e `Linha Única`, alternância de `Rótulos AA` e exibição de hidrogênios `CαH` explícitos.
 - **Fita de Sequência Sincronizada & Inspetor Individual:** Clique em qualquer resíduo para inspecionar fórmula química, massa do resíduo (Da), `pKa` da cadeia lateral, carga no pH atual e hidropatia de Kyte–Doolittle, destacando-o em ambos os ilustradores.
 
@@ -53,7 +53,8 @@ Desenvolvido para bioquímicos, químicos medicinais, biólogos estruturais e do
 
 | Categoria | Opções Disponíveis |
 | :--- | :--- |
-| **Topologias Esquemáticas (5)** | `Cadeia Linear Zig-Zag` · `Serpentina Compacta` · `Roda Helicoidal α-Hélice` (100°/aa com vetor `⟨μH⟩`) · `Anel Macrocíclico Circular` · `Onda Alfa Senoidal` |
+| **Topologias Esquemáticas (3)** | `Serpentina Compacta` *(padrão)* · `Cadeia Linear em Zig-Zag` · `Onda Alfa Sinusoidal` |
+| **Famílias Tipográficas (4)** | `Inter (Sans Editorial)` · `Arial / Helvetica (Nature / ACS)` · `Georgia / Times (Serifada Clássica)` · `JetBrains Mono` |
 | **Estilos de Renderização (3)** | `Esfera 3D BioRender (Brilho Especular)` · `Vetor Editorial Flat (Nature / Cell)` · `Anel Duplo Luminoso (Alto Contraste)` |
 | **Geometria dos Nós (5)** | `Esfera / Círculo` · `Hexágono Químico` · `Bloco Arredondado` · `Cápsula Peptídica` · `Diamante` |
 | **Fundos da Figura (3)** | `Branco Laboratorial` · `Obsidiana Escura` · `Transparente (PNG)` |
@@ -61,14 +62,14 @@ Desenvolvido para bioquímicos, químicos medicinais, biólogos estruturais e do
 
 ### 4. Biblioteca Integrada de Peptídeos de Referência
 
-| Peptídeo de Referência | Sequência | Tamanho | Layout Padrão & Destaques |
+| Peptídeo de Referência | Sequência | Tamanho | Destaques |
 | :--- | :--- | :---: | :--- |
-| **Glucagon Humano (1–29)** | `HSQGTFTSDYSKYLDSRRAQDFVQWLMNT` | 29 aa | Linear Zig-Zag · Terminais N/C livres |
-| **Melitina (*Apis mellifera*)** | `GIGAVLKVLTTGLPALISWIKRKRQQ` | 26 aa | Roda Helicoidal α-Hélice · C-terminal amidado (`—CONH₂`) |
-| **Oxitocina Humana** | `CYIQNCPLG` | 9 aa | Anel Macrocíclico · Ponte `Cys1–Cys6` (`S–S`) · Amidado |
-| **Insulina Humana (Cadeia B)** | `FVNQHLCGSHLVEALYLVCGERGFFYTPKT` | 30 aa | Serpentina Compacta · 2 resíduos de Cisteína |
-| **Magainina-2 Antimicrobiana** | `GIGKFLHSAKKFGKAFVGEIMNS` | 23 aa | Onda Alfa Senoidal · Peptídeo antimicrobiano anfipático |
-| **Bradicinina Vasoativa** | `RPPGFSPFR` | 9 aa | Linear Zig-Zag · Terminais N/C livres |
+| **Glucagon Humano (1–29)** | `HSQGTFTSDYSKYLDSRRAQDFVQWLMNT` | 29 aa | Terminais N/C livres · Preset padrão |
+| **Melitina (*Apis mellifera*)** | `GIGAVLKVLTTGLPALISWIKRKRQQ` | 26 aa | Anfipático · C-terminal amidado (`—CONH₂`) |
+| **Oxitocina Humana** | `CYIQNCPLG` | 9 aa | Ponte `Cys1–Cys6` (`S–S`) · C-terminal amidado |
+| **Insulina Humana (Cadeia B)** | `FVNQHLCGSHLVEALYLVCGERGFFYTPKT` | 30 aa | 2 resíduos de Cisteína · Terminais N/C livres |
+| **Magainina-2 Antimicrobiana** | `GIGKFLHSAKKFGKAFVGEIMNS` | 23 aa | Peptídeo antimicrobiano catiônico anfipático |
+| **Bradicinina Vasoativa** | `RPPGFSPFR` | 9 aa | Nonapeptídeo básico vasoativo · Terminais livres |
 
 ### 5. Suíte de Exportação Científica (Até 600 DPI)
 
@@ -76,11 +77,11 @@ Todas as exportações são processadas localmente no navegador:
 
 | Modo de Exportação | Formatos & Resoluções | Conteúdo |
 | :--- | :--- | :--- |
+| **Estúdio de Relatório em Imagem Científica** | `.tif` (TIFF 6.0 Baseline 24-bit RGB), `.png`, `.jpg`, `.svg` em **150 / 300 / 600 DPI** | Preview em tempo real com **3 formatos** (`Paisagem 16:10`, `Quadrado 1:1`, `Retrato 3:4`), **3 disposições** (`Lado a Lado`, `Empilhado`, `Invertido`), **3 presets rápidos** (`Artigo Científico`, `Graphical Abstract`, `Slide / Pôster`), **6 seções opcionais sem redundância**, **Química 2D Auto Inteligente**, curva de titulação estilo GraphPad Prism, cartões suaves estilo BioRender e escala global de texto (`85%–180%`) |
 | **Relatório Científico em PDF** | `.pdf` A4 multipágina | Figuras 1–3, legendas, métricas biofísicas, Mapa Cromático filtrado, tabela por resíduo e 6 referências bibliográficas |
-| **Relatório em Imagem Composta** | `.tif` (TIFF 6.0 Baseline 24-bit RGB), `.png`, `.jpg`, `.svg` em **150 / 300 / 600 DPI** (até `5632 × 3584 px`) | Prancha científica única reunindo esquema, escala cromática, métricas, curva de titulação e estrutura química 2D (faixa contínua ou multilinha) |
-| **Exportação Vetorial & Alta Resolução** | `.svg` (vetorial infinito) · `.png` em **2× (150 DPI)**, **4× (300 DPI)**, **8× (600 DPI — `8448 × 8192 px`)** | Canvas esquemático isolado ou estrutura química linear 2D |
+| **Exportação Vetorial & Alta Resolução** | `.svg` (vetorial infinito) · `.png` em **2× (150 DPI)**, **4× (300 DPI)**, **8× (600 DPI)** | Canvas esquemático isolado ou estrutura química linear 2D |
 | **Tabela Biofísica** | `.csv` | Conjunto de dados por resíduo (posição, código 1L/3L, fórmula, massa, pKa, carga no pH, hidropatia) |
-| **Mapa Cromático** | `.png`, `.svg`, Impressão | Legenda científica independente dos 20 aminoácidos padrão |
+| **Mapa Cromático** | `.png`, `.svg`, Impressão | Legenda científica independente dos 20 aminoácidos padrão (com atribuição DOI Zenodo) |
 
 <div align="center">
   <img src="docs/screenshots/peptidraw-linear-chemistry.png" alt="PeptiDraw Studio — Estrutura Química Linear 2D e Métricas Biofísicas" width="90%" />
@@ -152,10 +153,11 @@ npm run dev
 
 Acesse `http://localhost:3000` no navegador.
 
-### Verificação de Tipos & Build de Produção
+### Verificação de Tipos, Testes & Build de Produção
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm run preview
 ```

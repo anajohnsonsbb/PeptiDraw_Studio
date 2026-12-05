@@ -18,6 +18,36 @@ import { ZoomIn, ZoomOut, RotateCcw, Maximize2 } from 'lucide-react';
 import { motion } from 'motion/react';
 
 export type RenderStyleMode = 'biorender_3d' | 'flat_editorial' | 'halo_ring';
+export type FigureFontFamily = 'inter' | 'arial' | 'serif' | 'mono';
+
+export function resolveFigureFontCss(family: FigureFontFamily = 'inter'): {
+  sans: string;
+  mono: string;
+} {
+  switch (family) {
+    case 'arial':
+      return {
+        sans: "Arial, Helvetica, 'Liberation Sans', sans-serif",
+        mono: "Arial, Helvetica, 'Liberation Sans', sans-serif",
+      };
+    case 'serif':
+      return {
+        sans: "Georgia, 'Times New Roman', Times, serif",
+        mono: "Georgia, 'Times New Roman', Times, serif",
+      };
+    case 'mono':
+      return {
+        sans: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+        mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+      };
+    case 'inter':
+    default:
+      return {
+        sans: "'Inter', 'Plus Jakarta Sans', system-ui, sans-serif",
+        mono: "'JetBrains Mono', ui-monospace, monospace",
+      };
+  }
+}
 
 export interface IllustrationCustomizations {
   labelFormat: LabelFormat;
@@ -28,6 +58,9 @@ export interface IllustrationCustomizations {
   nodeRadius: number;
   residueFontSize: number;
   terminalFontSize: number;
+  titleFontSize?: number;
+  legendFontSize?: number;
+  figureFontFamily?: FigureFontFamily;
   nodeSpacing: number;
   columnsPerRow: number;
   bondThickness: number;
@@ -112,6 +145,9 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
     nodeRadius,
     residueFontSize = 15,
     terminalFontSize = 12,
+    titleFontSize = 22,
+    legendFontSize = 12,
+    figureFontFamily = 'inter',
     nodeSpacing,
     columnsPerRow,
     bondThickness,
@@ -147,8 +183,9 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
       ? Math.max(0, Math.max(nBoxW, cBoxW) + effectiveNodeR - 82)
       : 0;
 
-  const legendHeight = showLegendInCanvas ? 104 : 24;
-  const headerHeight = 76;
+  const fontStacks = resolveFigureFontCss(figureFontFamily);
+  const legendHeight = showLegendInCanvas ? Math.max(108, Math.round(legendFontSize * 6.5 + 34)) : 24;
+  const headerHeight = Math.max(78, Math.round(titleFontSize * 1.55 + legendFontSize * 2.1 + 26));
   const totalWidth = geometry.width + extraPadX * 2;
   const totalHeight = geometry.height + headerHeight + legendHeight;
 
@@ -318,6 +355,8 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
             data-testid="peptide-illustration-svg"
             data-base-width={totalWidth}
             data-base-height={totalHeight}
+            data-diagram-top={headerHeight}
+            data-diagram-height={geometry.height}
             xmlns="http://www.w3.org/2000/svg"
             viewBox={`0 0 ${totalWidth} ${totalHeight}`}
             width={totalWidth}
@@ -398,13 +437,13 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
             </g>
 
             {/* Figure Title & Biophysical Metadata Header */}
-            <g transform="translate(32, 34)">
+            <g data-report-strip="header" transform={`translate(32, ${Math.round(titleFontSize * 1.35 + 10)})`}>
               <text
                 x="0"
                 y="0"
                 fill={primaryTextFill}
-                fontFamily="'Plus Jakarta Sans', sans-serif"
-                fontSize="19"
+                fontFamily={fontStacks.sans}
+                fontSize={titleFontSize}
                 fontWeight="700"
               >
                 {titleText ||
@@ -414,10 +453,10 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
               </text>
               <text
                 x="0"
-                y="21"
+                y={Math.round(legendFontSize * 1.65 + 6)}
                 fill={mutedTextFill}
-                fontFamily="'JetBrains Mono', monospace"
-                fontSize="11.5"
+                fontFamily={fontStacks.mono}
+                fontSize={legendFontSize}
                 fontWeight="500"
               >
                 {isEn
@@ -994,7 +1033,7 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
 
             {/* Built-in Publication Thermal Acidity-Basicity Legend */}
             {showLegendInCanvas && (
-              <g transform={`translate(32, ${totalHeight - 82})`}>
+              <g data-report-strip="legend" transform={`translate(32, ${totalHeight - legendHeight + 22})`}>
                 <line
                   x1="0"
                   y1="-14"
@@ -1007,8 +1046,8 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                   x="0"
                   y="4"
                   fill={primaryTextFill}
-                  fontFamily="'Plus Jakarta Sans', sans-serif"
-                  fontSize="11.5"
+                  fontFamily={fontStacks.sans}
+                  fontSize={legendFontSize}
                   fontWeight="700"
                 >
                   {isEn
@@ -1019,7 +1058,7 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                 {/* Gradient Bar (415px wide for clean separation) */}
                 <rect
                   x="0"
-                  y="13"
+                  y={Math.round(legendFontSize * 0.9 + 6)}
                   width="415"
                   height="12"
                   rx="6"
@@ -1029,33 +1068,33 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                 />
                 <text
                   x="0"
-                  y="39"
+                  y={Math.round(legendFontSize * 2.1 + 20)}
                   textAnchor="start"
                   fill="#DC2626"
-                  fontFamily="'JetBrains Mono', monospace"
-                  fontSize="9"
+                  fontFamily={fontStacks.mono}
+                  fontSize={Math.max(9.5, legendFontSize - 1.5)}
                   fontWeight="700"
                 >
                   {isEn ? 'Acidic: Asp (D), Glu (E)' : 'Ácidos: Asp (D), Glu (E)'}
                 </text>
                 <text
                   x="212"
-                  y="39"
+                  y={Math.round(legendFontSize * 2.1 + 20)}
                   textAnchor="middle"
                   fill={mutedTextFill}
-                  fontFamily="'JetBrains Mono', monospace"
-                  fontSize="9"
+                  fontFamily={fontStacks.mono}
+                  fontSize={Math.max(9.5, legendFontSize - 1.5)}
                   fontWeight="600"
                 >
                   {isEn ? 'Polar / Neutral' : 'Polares / Neutros'}
                 </text>
                 <text
                   x="415"
-                  y="39"
+                  y={Math.round(legendFontSize * 2.1 + 20)}
                   textAnchor="end"
                   fill="#2563EB"
-                  fontFamily="'JetBrains Mono', monospace"
-                  fontSize="9"
+                  fontFamily={fontStacks.mono}
+                  fontSize={Math.max(9.5, legendFontSize - 1.5)}
                   fontWeight="700"
                 >
                   {isEn ? 'Basic: His, Lys, Arg' : 'Básicos: His, Lys, Arg'}
@@ -1068,8 +1107,8 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                     y="10"
                     textAnchor="end"
                     fill={mutedTextFill}
-                    fontFamily="'JetBrains Mono', monospace"
-                    fontSize="10"
+                    fontFamily={fontStacks.mono}
+                    fontSize={Math.max(10, legendFontSize - 1)}
                     fontWeight="500"
                   >
                     {isEn
@@ -1078,11 +1117,11 @@ export const PeptideCanvas: React.FC<PeptideCanvasProps> = ({
                   </text>
                   <text
                     x="0"
-                    y="30"
+                    y={Math.round(legendFontSize * 1.5 + 16)}
                     textAnchor="end"
                     fill={mutedTextFill}
-                    fontFamily="'JetBrains Mono', monospace"
-                    fontSize="9.5"
+                    fontFamily={fontStacks.mono}
+                    fontSize={Math.max(9.5, legendFontSize - 1.5)}
                   >
                     {isEn
                       ? `Termini: ${nTermLabels[nTerm]} / ${C_TERM_LABELS[cTerm]} · S–S Bridges: ${biophysics.autoDisulfidePairs.length} · ε280: ${biophysics.extinctionCoeffOxidized} M⁻¹cm⁻¹`

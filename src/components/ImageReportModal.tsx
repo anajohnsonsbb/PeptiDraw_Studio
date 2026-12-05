@@ -4,20 +4,28 @@ import {
   Download,
   CheckCircle2,
   X,
-  Layers,
   Sparkles,
   FileCode,
+  LayoutGrid,
+  Type,
+  SlidersHorizontal,
 } from 'lucide-react';
 import {
   Language,
   ParsedResidue,
   PeptideBiophysicalProperties,
-  ChemicalWrapMode,
 } from '../utils/peptideLogic';
-import { IllustrationCustomizations } from './PeptideCanvas';
+import { IllustrationCustomizations, FigureFontFamily } from './PeptideCanvas';
 import {
   ImageReportDpi,
   ImageReportFormat,
+  ImageReportAspect,
+  ImageReportArrangement,
+  ImageReportChemMode,
+  CompositeImageReportConfig,
+  DEFAULT_IMAGE_REPORT_CONFIG,
+  getImageReportBaseDimensions,
+  getImageReportScaleForDpi,
   renderCompositeImageReportToCanvas,
   exportCompositeImageReport,
 } from '../utils/imageReportGenerator';
@@ -43,11 +51,21 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
 }) => {
   const isEn = language === 'en';
   const [dpi, setDpi] = useState<ImageReportDpi>(300);
-  const [chemicalWrapMode, setChemicalWrapMode] = useState<ChemicalWrapMode>('continuous');
+  const [config, setConfig] = useState<CompositeImageReportConfig>({
+    ...DEFAULT_IMAGE_REPORT_CONFIG,
+    fontFamily: customizations.figureFontFamily ?? 'inter',
+  });
   const [previewDataUrl, setPreviewDataUrl] = useState<string | null>(null);
   const [isRenderingPreview, setIsRenderingPreview] = useState<boolean>(false);
   const [activeExportFormat, setActiveExportFormat] = useState<ImageReportFormat | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
+
+  const updateCfg = <K extends keyof CompositeImageReportConfig>(
+    key: K,
+    value: CompositeImageReportConfig[K]
+  ) => {
+    setConfig((prev) => ({ ...prev, [key]: value }));
+  };
 
   useEffect(() => {
     if (!isOpen) return;
@@ -60,8 +78,8 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
       biophysics,
       customizations,
       schematicSvgEl: schematicSvgRef.current,
-      chemicalWrapMode,
-      dpi: 150, // Fast crisp preview
+      dpi: 150,
+      config,
     })
       .then(({ canvas }) => {
         if (cancelled) return;
@@ -77,13 +95,14 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, language, residues, biophysics, customizations, schematicSvgRef, chemicalWrapMode]);
+  }, [isOpen, language, residues, biophysics, customizations, schematicSvgRef, config]);
 
   if (!isOpen) return null;
 
-  const scaleForDpi = dpi === 600 ? 3.2 : dpi === 300 ? 2.25 : 1.25;
-  const targetW = Math.round(1760 * scaleForDpi);
-  const targetH = Math.round(1120 * scaleForDpi);
+  const baseDims = getImageReportBaseDimensions(config.aspect);
+  const scaleForDpi = getImageReportScaleForDpi(dpi);
+  const targetW = Math.round(baseDims.width * scaleForDpi);
+  const targetH = Math.round(baseDims.height * scaleForDpi);
 
   const handleDownload = async (format: ImageReportFormat) => {
     setActiveExportFormat(format);
@@ -95,19 +114,19 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
         biophysics,
         customizations,
         schematicSvgEl: schematicSvgRef.current,
-        chemicalWrapMode,
         dpi,
         format,
+        config,
       });
 
       const formatLabel =
         format === 'tif'
           ? 'TIFF 6.0 (.tif)'
           : format === 'png'
-          ? 'PNG Ultra-HD (.png)'
-          : format === 'jpg'
-          ? 'JPEG (.jpg)'
-          : 'SVG (.svg)';
+            ? 'PNG Ultra-HD (.png)'
+            : format === 'jpg'
+              ? 'JPEG (.jpg)'
+              : 'SVG (.svg)';
 
       setStatusMessage(
         isEn
@@ -132,7 +151,7 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
       aria-labelledby="image-report-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/65 p-3 sm:p-5 overflow-y-auto"
     >
-      <div className="w-full max-w-5xl bg-white border border-[#CBD5E1] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+      <div className="w-full max-w-6xl bg-white border border-[#CBD5E1] rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#CBD5E1] bg-[#F8FAFC] shrink-0">
           <div>
@@ -140,19 +159,16 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
               <span className="inline-flex items-center justify-center w-6 h-6 rounded-md bg-[#2563EB] text-white">
                 <FileImage className="w-3.5 h-3.5" />
               </span>
-              <h2
-                id="image-report-modal-title"
-                className="text-base font-bold text-[#0F2942]"
-              >
+              <h2 id="image-report-modal-title" className="text-base font-bold text-[#0F2942]">
                 {isEn
-                  ? 'Scientific Composite Image Report (Slides, Articles & Theses)'
-                  : 'Relatório em Imagem Científica (Slides, Artigos & Textos Acadêmicos)'}
+                  ? 'Scientific Composite Image Studio (Customizable Preview)'
+                  : 'Estúdio de Relatório em Imagem Científica (Preview Customizável)'}
               </h2>
             </div>
             <p className="text-xs text-[#475569] mt-0.5">
               {isEn
-                ? 'Single high-resolution multi-panel figure combining main peptide schematic, chromatic scale, biophysical metrics (pI, Net Charge, GRAVY, ε280), titration curve & charge histogram, and linear 2D chemical structure.'
-                : 'Figura científica multipainel em alta resolução reunindo representação visual principal, escala cromática, parâmetros biofísicos (pI, Carga, GRAVY, ε280), curva de titulação com histograma de cargas e estrutura química linear 2D.'}
+                ? 'Choose orientation (Landscape, Square, Portrait), arrange panels, toggle sections without redundancy, and tune typography for publication clarity.'
+                : 'Escolha o formato (Paisagem, Quadrado ou Retrato), organize a disposição dos painéis, oculte seções sem redundância e ajuste a tipografia para máxima legibilidade.'}
             </p>
           </div>
           <button
@@ -165,321 +181,371 @@ export const ImageReportModal: React.FC<ImageReportModalProps> = ({
           </button>
         </div>
 
-        {/* Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto space-y-5 flex-1">
-          {/* Live Composite Preview Box */}
-          <div className="border border-[#CBD5E1] rounded-xl bg-[#F8FAFC] p-3 shadow-inner">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
-              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E3A5F] flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
-                {isEn
-                  ? 'Live Multi-Panel Scientific Figure Preview'
-                  : 'Pré-Visualização em Tempo Real do Relatório em Imagem'}
-              </span>
-              <span className="text-[11px] font-mono text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded font-semibold">
-                {customizations.titleText} · {biophysics.length} aa · {biophysics.molecularWeightDa.toFixed(1)} Da · pH {customizations.pH.toFixed(1)}
-              </span>
+        {/* Body: 2-Column Interactive Studio (Left Controls + Right Live Preview) */}
+        <div className="p-5 overflow-y-auto flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* LEFT: Customization Controls */}
+          <div className="lg:col-span-5 space-y-3.5">
+            {/* Quick 1-Click Publication Presets */}
+            <div className="p-3 rounded-xl border border-[#BFDBFE] bg-[#EFF6FF]/60 space-y-2">
+              <div className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#1E3A5F]">
+                {isEn ? 'Quick Publication Presets' : 'Presets Rápidos de Publicação'}
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDpi(300);
+                    setConfig((prev) => ({
+                      ...prev,
+                      aspect: 'landscape',
+                      arrangement: 'editorial',
+                      fontScale: 1.2,
+                      showHeader: true,
+                      showMetrics: true,
+                      showTitration: true,
+                      showChemistry: true,
+                      showChromaticScale: true,
+                      showFooter: true,
+                      chemicalWrapMode: 'auto',
+                    }));
+                  }}
+                  className="px-2 py-1.5 rounded-lg bg-white border border-[#93C5FD] hover:bg-[#0F2942] hover:text-white text-[#0F2942] text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  {isEn ? 'Journal Article' : 'Artigo Científico'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDpi(300);
+                    setConfig((prev) => ({
+                      ...prev,
+                      aspect: 'square',
+                      arrangement: 'stacked',
+                      fontScale: 1.25,
+                      showHeader: true,
+                      showMetrics: true,
+                      showTitration: false,
+                      showChemistry: false,
+                      showChromaticScale: true,
+                      showFooter: false,
+                    }));
+                  }}
+                  className="px-2 py-1.5 rounded-lg bg-white border border-[#93C5FD] hover:bg-[#0F2942] hover:text-white text-[#0F2942] text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  Graphical Abstract
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDpi(150);
+                    setConfig((prev) => ({
+                      ...prev,
+                      aspect: 'landscape',
+                      arrangement: 'editorial',
+                      fontScale: 1.35,
+                      showHeader: true,
+                      showMetrics: true,
+                      showTitration: true,
+                      showChemistry: false,
+                      showChromaticScale: true,
+                      showFooter: true,
+                    }));
+                  }}
+                  className="px-2 py-1.5 rounded-lg bg-white border border-[#93C5FD] hover:bg-[#0F2942] hover:text-white text-[#0F2942] text-[11px] font-bold transition-colors cursor-pointer"
+                >
+                  {isEn ? 'Slide / Talk' : 'Slide / Pôster'}
+                </button>
+              </div>
             </div>
 
-            <div className="relative w-full bg-white border border-[#CBD5E1] rounded-lg overflow-hidden flex items-center justify-center min-h-[210px] max-h-[295px]">
-              {isRenderingPreview && (
-                <div className="absolute inset-0 bg-white/75 flex items-center justify-center z-10 text-xs font-mono font-semibold text-[#1E3A5F]">
-                  {isEn ? 'Rendering composite figure preview...' : 'Renderizando prévia da figura composta...'}
+            {/* 01. Orientation & Layout Arrangement */}
+            <div className="p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] space-y-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E3A5F]">
+                <LayoutGrid className="w-3.5 h-3.5 text-[#2563EB]" />
+                {isEn ? '01. Orientation & Panel Layout' : '01. Formato & Disposição dos Itens'}
+              </div>
+
+              <div>
+                <span className="block text-[11px] font-semibold text-[#0F2942] mb-1.5">
+                  {isEn ? 'Aspect Ratio / Format' : 'Proporção da Figura'}
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      { id: 'landscape' as ImageReportAspect, label: isEn ? 'Landscape' : 'Paisagem', sub: '16:10' },
+                      { id: 'square' as ImageReportAspect, label: isEn ? 'Square' : 'Quadrado', sub: '1:1' },
+                      { id: 'portrait' as ImageReportAspect, label: isEn ? 'Portrait' : 'Retrato', sub: '3:4' },
+                    ]
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => updateCfg('aspect', opt.id)}
+                      className={`px-2.5 py-2 rounded-lg border text-center transition-colors cursor-pointer ${
+                        config.aspect === opt.id
+                          ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F2942] font-bold'
+                          : 'bg-white border-[#CBD5E1] text-[#475569] hover:border-[#2563EB]'
+                      }`}
+                    >
+                      <div className="text-xs leading-tight">{opt.label}</div>
+                      <div className="text-[10px] font-mono text-[#2563EB] mt-0.5">{opt.sub}</div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <span className="block text-[11px] font-semibold text-[#0F2942] mb-1.5">
+                  {isEn ? 'Panel Disposition' : 'Disposição dos Painéis'}
+                </span>
+                <div className="grid grid-cols-3 gap-2">
+                  {(
+                    [
+                      { id: 'editorial' as ImageReportArrangement, label: isEn ? 'Side by Side' : 'Lado a Lado' },
+                      { id: 'stacked' as ImageReportArrangement, label: isEn ? 'Full-Width Top' : 'Empilhado' },
+                      { id: 'inverted' as ImageReportArrangement, label: isEn ? 'Inverted' : 'Invertido' },
+                    ]
+                  ).map((opt) => (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => updateCfg('arrangement', opt.id)}
+                      className={`px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
+                        config.arrangement === opt.id
+                          ? 'bg-[#0F2942] border-[#0F2942] text-white'
+                          : 'bg-white border-[#CBD5E1] text-[#475569] hover:border-[#2563EB]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 02. Modular Sections Toggle */}
+            <div className="p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] space-y-2.5">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E3A5F]">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-[#2563EB]" />
+                {isEn ? '02. Included Sections (Zero Redundancy)' : '02. Seções Exibidas (Sem Redundância)'}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                {(
+                  [
+                    { key: 'showHeader' as const, label: isEn ? 'Title & Summary' : 'Título & Resumo' },
+                    { key: 'showMetrics' as const, label: isEn ? 'Biophysical KPIs' : 'Métricas Biofísicas' },
+                    { key: 'showTitration' as const, label: isEn ? 'Titration & Charges' : 'Curva de Titulação' },
+                    { key: 'showChemistry' as const, label: isEn ? '2D Linear Chemistry' : 'Estrutura Química 2D' },
+                    { key: 'showChromaticScale' as const, label: isEn ? 'Chromatic Scale' : 'Escala Cromática' },
+                    { key: 'showFooter' as const, label: isEn ? 'Credits & DOI' : 'Créditos & DOI' },
+                  ]
+                ).map((item) => (
+                  <label
+                    key={item.key}
+                    className={`flex items-center gap-2 px-2.5 py-2 rounded-lg border cursor-pointer transition-colors ${
+                      config[item.key]
+                        ? 'bg-white border-[#93C5FD] text-[#0F2942] font-semibold'
+                        : 'bg-slate-100/70 border-[#E2E8F0] text-[#64748B]'
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={config[item.key]}
+                      onChange={(e) => updateCfg(item.key, e.target.checked)}
+                      className="rounded border-[#94A3B8] text-[#2563EB] focus:ring-[#2563EB]"
+                    />
+                    <span className="truncate">{item.label}</span>
+                  </label>
+                ))}
+              </div>
+
+              {config.showChemistry && (
+                <div className="pt-1">
+                  <span className="block text-[11px] font-semibold text-[#0F2942] mb-1">
+                    {isEn ? '2D Chemical Structure Wrap' : 'Formato da Estrutura Química 2D'}
+                  </span>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {(
+                      [
+                        { id: 'auto' as ImageReportChemMode, label: isEn ? 'Smart Auto' : 'Auto Inteligente' },
+                        { id: 'continuous' as ImageReportChemMode, label: isEn ? '1-Line' : '1 Linha' },
+                        { id: 'wrapped' as ImageReportChemMode, label: isEn ? 'Multi-Line' : 'Multilinha' },
+                      ]
+                    ).map((opt) => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => updateCfg('chemicalWrapMode', opt.id)}
+                        className={`px-2 py-1.5 rounded-lg border text-[11px] font-semibold transition-colors cursor-pointer ${
+                          config.chemicalWrapMode === opt.id
+                            ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F2942]'
+                            : 'bg-white border-[#CBD5E1] text-[#475569] hover:border-[#2563EB]'
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               )}
-              {previewDataUrl ? (
-                <img
-                  src={previewDataUrl}
-                  alt={
-                    isEn
-                      ? `Composite Scientific Image Report for ${customizations.titleText}`
-                      : `Relatório em Imagem Científica de ${customizations.titleText}`
-                  }
-                  data-testid="composite-image-report-preview"
-                  className="w-full h-auto max-h-[285px] object-contain"
+            </div>
+
+            {/* 03. Typography & Legibility */}
+            <div className="p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] space-y-3">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E3A5F]">
+                <Type className="w-3.5 h-3.5 text-[#2563EB]" />
+                {isEn ? '03. Typography & Text Scale' : '03. Tipografia & Legibilidade'}
+              </div>
+
+              <div>
+                <label className="block text-[11px] font-semibold text-[#0F2942] mb-1">
+                  {isEn ? 'Font Style' : 'Estilo da Fonte'}
+                </label>
+                <select
+                  value={config.fontFamily}
+                  onChange={(e) => updateCfg('fontFamily', e.target.value as FigureFontFamily)}
+                  className="w-full px-2.5 py-1.5 text-xs bg-white border border-[#CBD5E1] rounded-lg text-[#0F2942] font-medium"
+                >
+                  <option value="inter">{isEn ? 'Inter (Modern Editorial Sans)' : 'Inter (Sans Editorial Moderna)'}</option>
+                  <option value="arial">{isEn ? 'Arial / Helvetica (Nature / ACS)' : 'Arial / Helvetica (Nature / ACS)'}</option>
+                  <option value="serif">{isEn ? 'Georgia / Times (Classic Serif)' : 'Georgia / Times (Serifada Clássica)'}</option>
+                  <option value="mono">{isEn ? 'JetBrains Mono (Technical Mono)' : 'JetBrains Mono (Técnica Monoespaçada)'}</option>
+                </select>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-[11px] font-semibold text-[#0F2942] mb-1">
+                  <span>{isEn ? 'Global Text Size' : 'Tamanho Geral das Letras'}</span>
+                  <span className="font-mono font-bold text-[#2563EB]">
+                    {Math.round(config.fontScale * 100)}%
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min={0.85}
+                  max={1.8}
+                  step={0.05}
+                  value={config.fontScale}
+                  onChange={(e) => updateCfg('fontScale', Number(e.target.value))}
+                  className="v5-range"
                 />
-              ) : (
-                <div className="py-12 text-xs font-mono text-slate-400">
-                  {isEn ? 'Preparing scientific illustration...' : 'Preparando ilustração científica...'}
-                </div>
-              )}
+              </div>
             </div>
           </div>
 
-          {/* Configuration Controls: DPI Scale + Linear Chemical Structure Mode */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-            {/* DPI Resolution Selector (2 columns span) */}
-            <div className="lg:col-span-2">
-              <label className="block text-xs font-bold text-[#0F2942] mb-1.5">
-                {isEn
-                  ? '01. Export Resolution & DPI (Publication Standard)'
-                  : '01. Resolução & Densidade DPI (Padrão de Publicação)'}
-              </label>
-              <div className="grid grid-cols-3 gap-2.5">
+          {/* RIGHT: Live Preview + DPI & Download Buttons */}
+          <div className="lg:col-span-7 flex flex-col gap-4">
+            {/* Live Preview */}
+            <div className="border border-[#CBD5E1] rounded-xl bg-[#F8FAFC] p-3 shadow-inner flex-1 flex flex-col">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#1E3A5F] flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
+                  {isEn ? 'Live Publication Preview' : 'Pré-Visualização ao Vivo'}
+                </span>
+                <span className="text-[11px] font-mono text-[#2563EB] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded font-semibold">
+                  {targetW} × {targetH} px · {dpi} DPI
+                </span>
+              </div>
+
+              <div className="relative flex-1 bg-white border border-[#CBD5E1] rounded-lg overflow-hidden flex items-center justify-center min-h-[300px] max-h-[460px] p-2">
+                {isRenderingPreview && (
+                  <div className="absolute inset-0 bg-white/75 flex items-center justify-center z-10 text-xs font-mono font-semibold text-[#1E3A5F]">
+                    {isEn ? 'Updating preview...' : 'Atualizando prévia...'}
+                  </div>
+                )}
+                {previewDataUrl ? (
+                  <img
+                    src={previewDataUrl}
+                    alt={
+                      isEn
+                        ? `Composite Scientific Image Report for ${customizations.titleText}`
+                        : `Relatório em Imagem Científica de ${customizations.titleText}`
+                    }
+                    data-testid="composite-image-report-preview"
+                    className="max-w-full max-h-[440px] object-contain"
+                  />
+                ) : (
+                  <div className="py-12 text-xs font-mono text-slate-400">
+                    {isEn ? 'Preparing scientific illustration...' : 'Preparando ilustração científica...'}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* DPI Selector + Export Format Buttons */}
+            <div className="p-3.5 rounded-xl border border-[#CBD5E1] bg-[#F8FAFC] space-y-3">
+              <div className="grid grid-cols-3 gap-2">
                 {(
                   [
-                    {
-                      dpiVal: 150 as const,
-                      title: '150 DPI (HD)',
-                      subtitle: isEn ? 'Slides & Presentations' : 'Slides & Apresentações',
-                      dims: '2200 × 1400 px',
-                    },
-                    {
-                      dpiVal: 300 as const,
-                      title: '300 DPI (Ultra-HD)',
-                      subtitle: isEn ? 'Scientific Articles & Papers' : 'Artigos Científicos & Teses',
-                      dims: '3960 × 2520 px',
-                    },
-                    {
-                      dpiVal: 600 as const,
-                      title: '600 DPI (Master)',
-                      subtitle: isEn ? 'Journals, Posters & Print' : 'Periódicos, Pôsteres & Impressão',
-                      dims: '5632 × 3584 px',
-                    },
+                    { dpiVal: 150 as const, title: '150 DPI (HD)', sub: isEn ? 'Slides' : 'Slides' },
+                    { dpiVal: 300 as const, title: '300 DPI (Ultra-HD)', sub: isEn ? 'Articles' : 'Artigos' },
+                    { dpiVal: 600 as const, title: '600 DPI (Master)', sub: isEn ? 'Print / Posters' : 'Impressão' },
                   ]
                 ).map((item) => (
                   <button
                     key={item.dpiVal}
                     type="button"
                     onClick={() => setDpi(item.dpiVal)}
-                    className={`p-3 text-left rounded-lg border transition-colors cursor-pointer ${
+                    className={`px-3 py-2 text-left rounded-lg border transition-colors cursor-pointer ${
                       dpi === item.dpiVal
-                        ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F2942] shadow-2xs'
+                        ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F2942]'
                         : 'bg-white border-[#CBD5E1] text-[#475569] hover:border-[#2563EB]'
                     }`}
                   >
-                    <div className="text-xs font-bold text-[#0F2942]">{item.title}</div>
-                    <div className="text-[11px] text-[#475569] mt-0.5">{item.subtitle}</div>
-                    <div className="text-[11px] font-mono font-semibold text-[#2563EB] mt-1">
-                      {item.dims}
-                    </div>
+                    <div className="text-xs font-bold">{item.title}</div>
+                    <div className="text-[10px] font-mono text-[#2563EB]">{item.sub}</div>
                   </button>
                 ))}
               </div>
-            </div>
 
-            {/* Chemical Structure Strip Mode */}
-            <div>
-              <label className="block text-xs font-bold text-[#0F2942] mb-2">
-                {isEn
-                  ? '02. Bottom Chemical Structure Layout'
-                  : '02. Layout da Estrutura Química Inferior'}
-              </label>
-              <div className="grid grid-cols-1 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setChemicalWrapMode('continuous')}
-                  className={`p-2.5 text-left rounded-lg border transition-colors cursor-pointer flex items-center justify-between ${
-                    chemicalWrapMode === 'continuous'
-                      ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F2942]'
-                      : 'bg-white border-[#CBD5E1] text-[#475569] hover:border-[#2563EB]'
-                  }`}
-                >
-                  <div>
-                    <div className="text-xs font-bold">
-                      {isEn ? 'Continuous Horizontal Strip' : 'Cadeia Horizontal Contínua'}
-                    </div>
-                    <div className="text-[10.5px] text-[#475569]">
-                      {isEn
-                        ? 'Full linear panoramic view (Recommended for slides/articles)'
-                        : 'Faixa panorâmica contínua (Ideal para slides e artigos)'}
-                    </div>
-                  </div>
-                  <Layers className="w-4 h-4 text-[#2563EB] shrink-0" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setChemicalWrapMode('wrapped')}
-                  className={`p-2.5 text-left rounded-lg border transition-colors cursor-pointer flex items-center justify-between ${
-                    chemicalWrapMode === 'wrapped'
-                      ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0F2942]'
-                      : 'bg-white border-[#CBD5E1] text-[#475569] hover:border-[#2563EB]'
-                  }`}
-                >
-                  <div>
-                    <div className="text-xs font-bold">
-                      {isEn ? 'Multi-Line Wrapped Chain' : 'Quebra Multilinha (10 aa/linha)'}
-                    </div>
-                    <div className="text-[10.5px] text-[#475569]">
-                      {isEn
-                        ? 'Folds long sequences into rows'
-                        : 'Dobra sequências longas em linhas'}
-                    </div>
-                  </div>
-                  <Layers className="w-4 h-4 text-[#1E3A5F] shrink-0" />
-                </button>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {(
+                  [
+                    { fmt: 'png' as const, label: 'PNG Ultra-HD', primary: true },
+                    { fmt: 'tif' as const, label: 'TIFF 6.0 (.tif)', primary: false },
+                    { fmt: 'jpg' as const, label: 'JPEG (.jpg)', primary: false },
+                    { fmt: 'svg' as const, label: 'SVG (.svg)', primary: false },
+                  ]
+                ).map((btn) => (
+                  <button
+                    key={btn.fmt}
+                    type="button"
+                    disabled={activeExportFormat !== null}
+                    onClick={() => handleDownload(btn.fmt)}
+                    className={`inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg text-xs font-bold transition-colors cursor-pointer disabled:opacity-50 ${
+                      btn.primary
+                        ? 'bg-[#0F2942] hover:bg-[#1E3A5F] text-white'
+                        : 'bg-white hover:bg-[#EFF6FF] text-[#0F2942] border border-[#93C5FD]'
+                    }`}
+                  >
+                    {btn.fmt === 'svg' ? <FileCode className="w-3.5 h-3.5" /> : <Download className="w-3.5 h-3.5" />}
+                    {activeExportFormat === btn.fmt ? '...' : btn.label}
+                  </button>
+                ))}
               </div>
+
+              {statusMessage && (
+                <div className="flex items-start gap-2 px-3 py-2 rounded-lg bg-[#DCFCE7] border border-[#86EFAC] text-[#166534] text-xs font-medium">
+                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{statusMessage}</span>
+                </div>
+              )}
             </div>
           </div>
-
-          {/* Format Export Buttons (TIFF, PNG, JPEG, SVG) */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold text-[#0F2942]">
-                {isEn
-                  ? `03. Download Composite Image Report (${targetW} × ${targetH} px · ${dpi} DPI)`
-                  : `03. Baixar Relatório em Imagem (${targetW} × ${targetH} px · ${dpi} DPI)`}
-              </span>
-              <span className="text-[11px] font-mono text-[#475569]">
-                {isEn
-                  ? 'Formats for PowerPoint, LaTeX, Word & Nature/ACS/Elsevier submissions'
-                  : 'Formatos para PowerPoint, LaTeX, Word e submissão em periódicos'}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              {/* TIFF (.tif) */}
-              <button
-                type="button"
-                data-testid="btn-download-image-report-tif"
-                disabled={activeExportFormat !== null}
-                onClick={() => handleDownload('tif')}
-                className="flex flex-col items-start justify-between p-3.5 rounded-xl bg-[#0F2942] hover:bg-[#1E3A5F] text-white transition-colors shadow-xs cursor-pointer text-left"
-              >
-                <div className="flex items-center justify-between w-full mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#93C5FD]">
-                    <FileImage className="w-4 h-4" />
-                    TIFF (.tif)
-                  </span>
-                  <Download className="w-4 h-4 text-[#93C5FD]" />
-                </div>
-                <div className="text-xs font-bold">
-                  {activeExportFormat === 'tif'
-                    ? isEn
-                      ? 'Encoding TIFF...'
-                      : 'Codificando TIFF...'
-                    : isEn
-                    ? `Download TIFF (${dpi} DPI)`
-                    : `Baixar TIFF (${dpi} DPI)`}
-                </div>
-                <div className="text-[10.5px] text-slate-300 mt-0.5">
-                  {isEn
-                    ? 'Uncompressed 24-bit RGB Baseline TIFF 6.0 for journals'
-                    : 'TIFF 6.0 RGB 24-bit sem perda para artigos científicos'}
-                </div>
-              </button>
-
-              {/* PNG (.png) */}
-              <button
-                type="button"
-                data-testid="btn-download-image-report-png"
-                disabled={activeExportFormat !== null}
-                onClick={() => handleDownload('png')}
-                className="flex flex-col items-start justify-between p-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white transition-colors shadow-xs cursor-pointer text-left"
-              >
-                <div className="flex items-center justify-between w-full mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-blue-100">
-                    <FileImage className="w-4 h-4" />
-                    PNG (.png)
-                  </span>
-                  <Download className="w-4 h-4 text-blue-100" />
-                </div>
-                <div className="text-xs font-bold">
-                  {activeExportFormat === 'png'
-                    ? isEn
-                      ? 'Rendering PNG...'
-                      : 'Renderizando PNG...'
-                    : isEn
-                    ? `Download PNG (${dpi} DPI)`
-                    : `Baixar PNG (${dpi} DPI)`}
-                </div>
-                <div className="text-[10.5px] text-blue-100 mt-0.5">
-                  {isEn
-                    ? 'Lossless crisp raster for slides, Word & academic texts'
-                    : 'Qualidade máxima sem perda para slides e textos acadêmicos'}
-                </div>
-              </button>
-
-              {/* JPEG (.jpg) */}
-              <button
-                type="button"
-                data-testid="btn-download-image-report-jpg"
-                disabled={activeExportFormat !== null}
-                onClick={() => handleDownload('jpg')}
-                className="flex flex-col items-start justify-between p-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#0F2942] border border-[#CBD5E1] hover:border-[#2563EB] transition-colors cursor-pointer text-left"
-              >
-                <div className="flex items-center justify-between w-full mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#2563EB]">
-                    <FileImage className="w-4 h-4" />
-                    JPEG (.jpg)
-                  </span>
-                  <Download className="w-4 h-4 text-[#2563EB]" />
-                </div>
-                <div className="text-xs font-bold">
-                  {activeExportFormat === 'jpg'
-                    ? isEn
-                      ? 'Rendering JPEG...'
-                      : 'Renderizando JPEG...'
-                    : isEn
-                    ? `Download JPEG (${dpi} DPI)`
-                    : `Baixar JPEG (${dpi} DPI)`}
-                </div>
-                <div className="text-[10.5px] text-[#475569] mt-0.5">
-                  {isEn
-                    ? 'Compact high-fidelity figure for fast embedding'
-                    : 'Arquivo leve de alta fidelidade para inserção rápida'}
-                </div>
-              </button>
-
-              {/* SVG (.svg) */}
-              <button
-                type="button"
-                data-testid="btn-download-image-report-svg"
-                disabled={activeExportFormat !== null}
-                onClick={() => handleDownload('svg')}
-                className="flex flex-col items-start justify-between p-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#0F2942] border border-[#CBD5E1] hover:border-[#2563EB] transition-colors cursor-pointer text-left"
-              >
-                <div className="flex items-center justify-between w-full mb-1.5">
-                  <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#1E3A5F]">
-                    <FileCode className="w-4 h-4" />
-                    SVG (.svg)
-                  </span>
-                  <Download className="w-4 h-4 text-[#1E3A5F]" />
-                </div>
-                <div className="text-xs font-bold">
-                  {activeExportFormat === 'svg'
-                    ? isEn
-                      ? 'Generating SVG...'
-                      : 'Gerando SVG...'
-                    : isEn
-                    ? 'Download SVG Container'
-                    : 'Baixar Container SVG'}
-                </div>
-                <div className="text-[10.5px] text-[#475569] mt-0.5">
-                  {isEn
-                    ? 'Scalable SVG figure wrapper for vector layout tools'
-                    : 'Figura encapsulada em SVG para editores científicos'}
-                </div>
-              </button>
-            </div>
-          </div>
-
-          {statusMessage && (
-            <div
-              role="status"
-              data-testid="image-report-status"
-              className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 rounded-lg text-xs text-emerald-800"
-            >
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{statusMessage}</span>
-            </div>
-          )}
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-3 bg-[#F8FAFC] border-t border-[#CBD5E1] shrink-0">
-          <span className="text-[11px] font-mono text-[#475569]">
-            {isEn
-              ? 'Includes: Visual Schematic · Chromatic Scale · pI / Charge / GRAVY / ε280 · Titration & Histogram · Linear 2D Chemical Structure'
-              : 'Inclui: Esquema Visual · Escala Cromática · pI / Carga / GRAVY / ε280 · Titulação & Histograma · Estrutura Química Linear 2D'}
+        <div className="px-6 py-3 border-t border-[#CBD5E1] bg-[#F8FAFC] flex items-center justify-between shrink-0">
+          <span className="text-[11px] font-mono text-[#64748B]">
+            {targetW} × {targetH} px · {dpi} DPI · {config.aspect.toUpperCase()} · {config.arrangement.toUpperCase()}
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-1.5 text-xs font-semibold text-[#0F2942] hover:text-[#2563EB] cursor-pointer"
+            className="px-4 py-1.5 text-xs font-bold text-[#0F2942] bg-white border border-[#CBD5E1] hover:border-[#2563EB] rounded-lg cursor-pointer"
           >
-            {isEn ? 'Close' : 'Fechar'}
+            {isEn ? 'Done' : 'Concluir'}
           </button>
         </div>
       </div>

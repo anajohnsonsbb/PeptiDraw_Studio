@@ -12,7 +12,7 @@ import {
   NTerminalMod,
   CTerminalMod,
 } from './utils/peptideLogic';
-import { PeptideCanvas, IllustrationCustomizations, RenderStyleMode } from './components/PeptideCanvas';
+import { PeptideCanvas, IllustrationCustomizations, RenderStyleMode, FigureFontFamily } from './components/PeptideCanvas';
 import { ChemicalStructureCanvas } from './components/ChemicalStructureCanvas';
 import { BiophysicalInspector } from './components/BiophysicalInspector';
 import { ExportModal } from './components/ExportModal';
@@ -30,13 +30,16 @@ export default function App() {
 
   const [customizations, setCustomizations] = useState<IllustrationCustomizations>({
     labelFormat: '3-letter',
-    layoutMode: 'zigzag',
+    layoutMode: 'serpentine',
     colorScheme: 'thermal_pka',
     renderStyle: 'biorender_3d',
     nodeShape: 'circle',
     nodeRadius: 24,
     residueFontSize: 15,
     terminalFontSize: 12,
+    titleFontSize: 22,
+    legendFontSize: 12,
+    figureFontFamily: 'inter',
     nodeSpacing: 72,
     columnsPerRow: 10,
     bondThickness: 2.5,
@@ -104,7 +107,6 @@ export default function App() {
       ...prev,
       nTerm: preset.nTerm,
       cTerm: preset.cTerm,
-      layoutMode: preset.recommendedLayout,
       titleText: language === 'en' ? preset.nameEn : preset.name,
     }));
   };
@@ -651,6 +653,129 @@ export default function App() {
                 className="v5-range"
               />
             </div>
+
+            {/* Fonte e Tamanho do Título & Legendas */}
+            <div className="mb-3">
+              <label
+                htmlFor="figure-font-family-select"
+                className="block text-xs font-semibold text-[#0F2942] mb-1.5"
+              >
+                {isEn ? 'Title & Legends Font Family' : 'Fonte do Título e Legendas'}
+              </label>
+              <select
+                id="figure-font-family-select"
+                value={customizations.figureFontFamily ?? 'inter'}
+                onChange={(e) => updateCustom('figureFontFamily', e.target.value as FigureFontFamily)}
+                className="v5-input"
+              >
+                <option value="inter">
+                  {isEn ? 'Inter (Modern Editorial Sans)' : 'Inter (Sans Editorial Moderna)'}
+                </option>
+                <option value="arial">
+                  {isEn ? 'Arial / Helvetica (Nature / ACS)' : 'Arial / Helvetica (Nature / ACS)'}
+                </option>
+                <option value="serif">
+                  {isEn ? 'Georgia / Times (Classic Serif)' : 'Georgia / Times (Serifada Clássica)'}
+                </option>
+                <option value="mono">
+                  {isEn ? 'JetBrains Mono (Technical Mono)' : 'JetBrains Mono (Técnica Monoespaçada)'}
+                </option>
+              </select>
+            </div>
+
+            <div className="mb-3">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label htmlFor="title-font-size-slider">
+                  {isEn ? 'Figure Title Font Size' : 'Tamanho do Título da Figura'}
+                </label>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCustomizations((prev) => ({
+                        ...prev,
+                        titleFontSize: Math.max(16, (prev.titleFontSize ?? 22) - 1),
+                      }))
+                    }
+                    className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#1E3A5F] bg-white border border-[#CBD5E1] rounded hover:bg-[#1E3A5F] hover:text-white transition-colors"
+                  >
+                    A−
+                  </button>
+                  <span className="font-mono tabular-nums font-bold text-[#2563EB] min-w-[34px] text-center">
+                    {customizations.titleFontSize ?? 22}px
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCustomizations((prev) => ({
+                        ...prev,
+                        titleFontSize: Math.min(40, (prev.titleFontSize ?? 22) + 1),
+                      }))
+                    }
+                    className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#1E3A5F] bg-white border border-[#CBD5E1] rounded hover:bg-[#1E3A5F] hover:text-white transition-colors"
+                  >
+                    A+
+                  </button>
+                </div>
+              </div>
+              <input
+                id="title-font-size-slider"
+                type="range"
+                min={16}
+                max={40}
+                step={1}
+                value={customizations.titleFontSize ?? 22}
+                onChange={(e) => updateCustom('titleFontSize', Number(e.target.value))}
+                className="v5-range"
+              />
+            </div>
+
+            <div className="mb-1">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#0F2942] mb-1.5">
+                <label htmlFor="legend-font-size-slider">
+                  {isEn ? 'Legends & Subtitle Font Size' : 'Tamanho das Legendas e Subtítulo'}
+                </label>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCustomizations((prev) => ({
+                        ...prev,
+                        legendFontSize: Math.max(10, (prev.legendFontSize ?? 12) - 1),
+                      }))
+                    }
+                    className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#1E3A5F] bg-white border border-[#CBD5E1] rounded hover:bg-[#1E3A5F] hover:text-white transition-colors"
+                  >
+                    A−
+                  </button>
+                  <span className="font-mono tabular-nums font-bold text-[#2563EB] min-w-[34px] text-center">
+                    {customizations.legendFontSize ?? 12}px
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCustomizations((prev) => ({
+                        ...prev,
+                        legendFontSize: Math.min(22, (prev.legendFontSize ?? 12) + 1),
+                      }))
+                    }
+                    className="px-1.5 py-0.5 text-[10px] font-mono font-bold text-[#1E3A5F] bg-white border border-[#CBD5E1] rounded hover:bg-[#1E3A5F] hover:text-white transition-colors"
+                  >
+                    A+
+                  </button>
+                </div>
+              </div>
+              <input
+                id="legend-font-size-slider"
+                type="range"
+                min={10}
+                max={22}
+                step={1}
+                value={customizations.legendFontSize ?? 12}
+                onChange={(e) => updateCustom('legendFontSize', Number(e.target.value))}
+                className="v5-range"
+              />
+            </div>
           </div>
 
           {/* 02. Topologia & Estilo / Topology & Style */}
@@ -672,17 +797,11 @@ export default function App() {
                 onChange={(e) => updateCustom('layoutMode', e.target.value as LayoutMode)}
                 className="v5-input"
               >
-                <option value="zigzag">
-                  {isEn ? 'Linear Zig-Zag Chain' : 'Cadeia Linear em Zig-Zag'}
-                </option>
                 <option value="serpentine">
                   {isEn ? 'Compact Serpentine' : 'Serpentina Compacta'}
                 </option>
-                <option value="helical_wheel">
-                  {isEn ? 'α-Helix Helical Wheel' : 'Roda Helicoidal α-Hélice'}
-                </option>
-                <option value="circular">
-                  {isEn ? 'Circular Macrocyclic Ring' : 'Colar Macrocíclico Circular'}
+                <option value="zigzag">
+                  {isEn ? 'Linear Zig-Zag Chain' : 'Cadeia Linear em Zig-Zag'}
                 </option>
                 <option value="ribbon_backbone">
                   {isEn ? 'Sinusoidal Alpha Wave' : 'Onda Alfa Sinusoidal'}

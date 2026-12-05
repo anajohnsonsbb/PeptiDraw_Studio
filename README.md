@@ -45,7 +45,7 @@ Designed for biochemists, medicinal chemists, structural biologists, and educato
 - **Disulfide Bridges (`S–S`):** Automatic detection and rendering of intramolecular Cysteine disulfide bonds (`—S–S—`) with toggleable display and mass correction.
 
 ### 2. Dual Synchronized Scientific Canvases
-- **Illustrator 01 — Schematic Peptide Canvas:** Customizable residue sizing (`18–34 px`), spacing (`54–96 px`), font sizes (`10–26 px` for residues, `9–22 px` for termini), visual notation (`1-Letter`, `3-Letter`, or `Both`), annotations (residue numbers, `+/-` charges, `S–S` bridges, figure legend), and pan/zoom controls.
+- **Illustrator 01 — Schematic Peptide Canvas:** Starts in **Compact Serpentine** by default, with customizable residue sizing (`18–34 px`), spacing (`54–96 px`), font family (`Inter`, `Arial / Helvetica`, `Georgia / Times`, `JetBrains Mono`), independent font sizes (`10–26 px` residues, `9–22 px` termini, `16–40 px` figure title, `10–22 px` legends/subtitle), visual notation (`1-Letter`, `3-Letter`, or `Both`), annotations (residue numbers, `+/-` charges, `S–S` bridges, figure legend), and pan/zoom controls.
 - **Illustrator 02 — Linear 2D Chemical Structure:** High-precision Kekulé/ACS 2D linear backbone and side-chain renderer with `Wrapped` (`6`, `8`, `10`, or `12 aa/row`) and `1-Line` modes, toggleable `AA Labels`, and explicit `CαH` display.
 - **Synchronized Sequence Tape & Individual Residue Inspector:** Click any residue chip to inspect its chemical formula, residue mass (Da), side-chain `pKa`, charge at the active pH, and Kyte–Doolittle hydropathy while cross-highlighting it on both canvases.
 
@@ -53,7 +53,8 @@ Designed for biochemists, medicinal chemists, structural biologists, and educato
 
 | Category | Available Options |
 | :--- | :--- |
-| **Schematic Layouts (5)** | `Linear Zig-Zag Chain` · `Compact Serpentine` · `α-Helix Helical Wheel` (100°/aa with `⟨μH⟩` vector) · `Circular Macrocyclic Ring` · `Sinusoidal Alpha Wave` |
+| **Schematic Layouts (3)** | `Compact Serpentine` *(default)* · `Linear Zig-Zag Chain` · `Sinusoidal Alpha Wave` |
+| **Figure Font Families (4)** | `Inter (Editorial Sans)` · `Arial / Helvetica (Nature / ACS)` · `Georgia / Times (Classic Serif)` · `JetBrains Mono` |
 | **Render Styles (3)** | `3D BioRender Sphere (Specular Glow)` · `Flat Editorial Vector (Nature / Cell)` · `Luminous Double Ring (High Contrast)` |
 | **Node Geometries (5)** | `Sphere / Circle` · `Chemical Hexagon` · `Rounded Block` · `Peptide Capsule` · `Diamond` |
 | **Figure Backgrounds (3)** | `Lab White` · `Dark Obsidian` · `Transparent (PNG)` |
@@ -61,14 +62,14 @@ Designed for biochemists, medicinal chemists, structural biologists, and educato
 
 ### 4. Built-In Reference Peptide Library
 
-| Preset Peptide | Sequence | Length | Default Layout & Features |
+| Preset Peptide | Sequence | Length | Highlights |
 | :--- | :--- | :---: | :--- |
-| **Human Glucagon (1–29)** | `HSQGTFTSDYSKYLDSRRAQDFVQWLMNT` | 29 aa | Linear Zig-Zag · Free N/C termini |
-| **Melittin (*Apis mellifera*)** | `GIGAVLKVLTTGLPALISWIKRKRQQ` | 26 aa | α-Helix Helical Wheel · C-term Amidated (`—CONH₂`) |
-| **Human Oxytocin** | `CYIQNCPLG` | 9 aa | Circular Macrocyclic Ring · `Cys1–Cys6` S–S bridge · Amidated |
-| **Human Insulin (B-Chain)** | `FVNQHLCGSHLVEALYLVCGERGFFYTPKT` | 30 aa | Compact Serpentine · 2 Cys residues |
-| **Magainin-2 (Antimicrobial)** | `GIGKFLHSAKKFGKAFVGEIMNS` | 23 aa | Sinusoidal Alpha Wave · Amphipathic antimicrobial peptide |
-| **Vasoactive Bradykinin** | `RPPGFSPFR` | 9 aa | Linear Zig-Zag · Free N/C termini |
+| **Human Glucagon (1–29)** | `HSQGTFTSDYSKYLDSRRAQDFVQWLMNT` | 29 aa | Free N/C termini · Default preset |
+| **Melittin (*Apis mellifera*)** | `GIGAVLKVLTTGLPALISWIKRKRQQ` | 26 aa | Amphipathic · C-term Amidated (`—CONH₂`) |
+| **Human Oxytocin** | `CYIQNCPLG` | 9 aa | `Cys1–Cys6` S–S bridge · C-term Amidated |
+| **Human Insulin (B-Chain)** | `FVNQHLCGSHLVEALYLVCGERGFFYTPKT` | 30 aa | 2 Cysteine residues · Free N/C termini |
+| **Magainin-2 (Antimicrobial)** | `GIGKFLHSAKKFGKAFVGEIMNS` | 23 aa | Cationic amphipathic antimicrobial peptide |
+| **Vasoactive Bradykinin** | `RPPGFSPFR` | 9 aa | Basic vasoactive nonapeptide · Free termini |
 
 ### 5. Publication-Grade Export Suite (Up to 600 DPI)
 
@@ -76,11 +77,11 @@ All exports are generated locally in the browser with zero server round-trips:
 
 | Export Mode | Formats & Resolutions | Contents |
 | :--- | :--- | :--- |
+| **Customizable Composite Image Studio** | `.tif` (24-bit RGB Baseline TIFF 6.0), `.png`, `.jpg`, `.svg` at **150 / 300 / 600 DPI** | Live-preview publication studio with **3 orientations** (`Landscape 16:10`, `Square 1:1`, `Portrait 3:4`), **3 panel dispositions** (`Side by Side`, `Full-Width Top`, `Inverted`), **3 one-click presets** (`Journal Article`, `Graphical Abstract`, `Slide / Talk`), **6 toggleable non-redundant sections**, **Smart Auto-Wrap 2D chemistry**, GraphPad Prism-style titration plot, BioRender-style soft cards, and global text scaling (`85%–180%`) |
 | **PDF Scientific Report** | Multi-page A4 `.pdf` | Figures 1–3, captions, biophysical metrics, filtered Chromatic Map, per-residue table, and 6 bibliography references |
-| **Composite Image Report** | `.tif` (24-bit RGB Baseline TIFF 6.0), `.png`, `.jpg`, `.svg` at **150 / 300 / 600 DPI** (up to `5632 × 3584 px`) | All-in-one publication plate combining schematic, chromatic scale, metrics, titration curve, and 2D chemical structure (wrapped or continuous strip) |
-| **High-Resolution Vector & Raster** | `.svg` (infinite vector) · `.png` at **2× (150 DPI)**, **4× (300 DPI)**, **8× (600 DPI — `8448 × 8192 px`)** | Standalone schematic canvas or 2D linear chemical structure |
+| **High-Resolution Vector & Raster** | `.svg` (infinite vector) · `.png` at **2× (150 DPI)**, **4× (300 DPI)**, **8× (600 DPI)** | Standalone schematic canvas or 2D linear chemical structure |
 | **Biophysical Data Table** | `.csv` | Per-residue biophysical dataset (index, 1L/3L code, formula, mass, pKa, charge at pH, hydropathy) |
-| **Chromatic Map Export** | `.png`, `.svg`, Print | Standalone reference legend of the 20 standard amino acids |
+| **Chromatic Map Export** | `.png`, `.svg`, Print | Standalone reference legend of the 20 standard amino acids (with Zenodo DOI attribution) |
 
 <div align="center">
   <img src="docs/screenshots/peptidraw-linear-chemistry.png" alt="PeptiDraw Studio — 2D Linear Chemical Structure and Biophysical Metrics" width="90%" />
@@ -152,10 +153,11 @@ npm run dev
 
 Open `http://localhost:3000` in your browser.
 
-### Type Check & Production Build
+### Type Check, Unit Tests & Production Build
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm run preview
 ```

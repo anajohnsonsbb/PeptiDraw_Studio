@@ -2338,6 +2338,7 @@ export function buildLinearChemicalStructureSvg(params: {
   showResidueLabels?: boolean;
   showExplicitBackboneAtoms?: boolean;
   showDisulfideBridges?: boolean;
+  includeChrome?: boolean;
 }): string {
   const {
     language,
@@ -2353,6 +2354,7 @@ export function buildLinearChemicalStructureSvg(params: {
     showResidueLabels = true,
     showExplicitBackboneAtoms = false,
     showDisulfideBridges = true,
+    includeChrome = true,
   } = params;
 
   const isEn = language === 'en';
@@ -2465,6 +2467,47 @@ export function buildLinearChemicalStructureSvg(params: {
   const footerText = isEn
     ? 'PeptiDraw Studio · IUPAC-IUBMB & ACS 1996 Skeletal Chemical Formula'
     : 'PeptiDraw Studio · Fórmula Estrutural Química IUPAC-IUBMB & ACS 1996';
+
+  if (!includeChrome) {
+    let minX = Infinity;
+    let minY = Infinity;
+    let maxX = -Infinity;
+    let maxY = -Infinity;
+    for (const b of layout.bonds) {
+      if (b.x1 < minX) minX = b.x1;
+      if (b.x2 < minX) minX = b.x2;
+      if (b.y1 < minY) minY = b.y1;
+      if (b.y2 < minY) minY = b.y2;
+      if (b.x1 > maxX) maxX = b.x1;
+      if (b.x2 > maxX) maxX = b.x2;
+      if (b.y1 > maxY) maxY = b.y1;
+      if (b.y2 > maxY) maxY = b.y2;
+    }
+    for (const lbl of layout.labels) {
+      const hw = (lbl.maskW ?? 18) / 2 + 4;
+      const hh = (lbl.maskH ?? 14) / 2 + 3;
+      const lx1 = lbl.anchor === 'start' ? lbl.x - 2 : lbl.anchor === 'end' ? lbl.x - hw * 2 : lbl.x - hw;
+      const lx2 = lbl.anchor === 'start' ? lbl.x + hw * 2 : lbl.anchor === 'end' ? lbl.x + 2 : lbl.x + hw;
+      if (lx1 < minX) minX = lx1;
+      if (lx2 > maxX) maxX = lx2;
+      if (lbl.y - hh < minY) minY = lbl.y - hh;
+      if (lbl.y + hh > maxY) maxY = lbl.y + hh;
+    }
+    const pad = 10;
+    const vx = Number.isFinite(minX) ? Math.max(0, Math.floor(minX - pad)) : 0;
+    const vy = Number.isFinite(minY) ? Math.max(0, Math.floor(minY - pad)) : 0;
+    const vw = Number.isFinite(maxX) ? Math.max(100, Math.ceil(maxX - minX + pad * 2)) : layout.width;
+    const vh = Number.isFinite(maxY) ? Math.max(60, Math.ceil(maxY - minY + pad * 2)) : layout.height;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vx} ${vy} ${vw} ${vh}" width="${vw}" height="${vh}">
+  <g>
+    ${connectorsMarkup}
+    ${bondsMarkup}
+    ${disulfidesMarkup}
+    ${labelsMarkup}
+  </g>
+</svg>`;
+  }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${totalW} ${totalH}" width="${totalW}" height="${totalH}">
   <rect width="${totalW}" height="${totalH}" fill="#FFFFFF" />
