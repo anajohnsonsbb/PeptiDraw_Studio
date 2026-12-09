@@ -1,0 +1,23 @@
+{
+  "title": "PeptiDraw Studio — Peptide Illustrator",
+  "description": "IUPAC-IUBMB biophysical peptide illustrator, 2D Kekulé/ACS linear chemical structure renderer, real-time physicochemical analyzer, and customizable publication-grade image/PDF exporter (up to 600 DPI).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Johnson dos Anjos, Ana Roberta Pereira",
+      "orcid": "0009-0001-2080-9259"
+    }
+  ],
+  "keywords": [
+    "peptides",
+    "biophysics",
+    "bioinformatics",
+    "chemistry",
+    "scientific visualization",
+    "IUPAC-IUBMB",
+    "Kekulé structure",
+    "titration curve",
+    "isoelectric point"
+  ]
+}

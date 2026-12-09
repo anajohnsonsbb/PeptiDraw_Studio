@@ -2604,7 +2604,7 @@ export const APP_CREATOR_INFO = {
   orcid: '0009-0001-2080-9259',
   orcidUrl: 'https://orcid.org/0009-0001-2080-9259',
   platform: 'Google AI Studio',
-  version: 'v1.0.0',
+  version: 'v1.1.0',
   doi: '10.5281/zenodo.24663500',
   doiUrl: 'https://doi.org/10.5281/zenodo.24663500',
   appUrl: 'https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/',

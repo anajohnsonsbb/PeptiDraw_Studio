@@ -195,7 +195,7 @@ Se você utilizar o **PeptiDraw Studio** em artigos científicos, teses, pôster
   title        = {PeptiDraw Studio — Peptide Illustrator},
   year         = {2026},
   publisher    = {Zenodo},
-  version      = {v1.0.0},
+  version      = {v1.1.0},
   doi          = {10.5281/zenodo.24663500},
   url          = {https://doi.org/10.5281/zenodo.24663500},
   note         = {Aplicação web interativa: https://peptidraw-studio-peptide-illustrator-arpja.ai.studio/}
